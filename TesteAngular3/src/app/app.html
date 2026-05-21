@@ -1,0 +1,47 @@
+<main class="page-shell">
+  <section class="weather-panel">
+    <header class="panel-header">
+      <div>
+        <p class="eyebrow">Angular 22</p>
+        <h1>{{ title() }}</h1>
+      </div>
+
+      <button type="button" (click)="loadForecasts()" [disabled]="isLoading()">
+        Atualizar
+      </button>
+    </header>
+
+    @if (isLoading()) {
+      <p class="status">Carregando previsoes...</p>
+    } @else if (errorMessage()) {
+      <div class="status error" role="alert">
+        {{ errorMessage() }}
+      </div>
+    } @else if (forecasts().length === 0) {
+      <p class="status">Nenhuma previsao encontrada.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Resumo</th>
+              <th>Temperatura C</th>
+              <th>Temperatura F</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (forecast of forecasts(); track forecast.date) {
+              <tr>
+                <td>{{ forecast.date }}</td>
+                <td>{{ forecast.summary }}</td>
+                <td>{{ forecast.temperatureC }}</td>
+                <td>{{ forecast.temperatureF }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>
